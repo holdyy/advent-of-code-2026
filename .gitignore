@@ -2,7 +2,7 @@ node_modules/
 
 # Puzzle inputs and puzzle text (including examples): AoC asks that they
 # aren't redistributed
-**/input.txt
-**/example*.txt
+**/realData.txt
+**/testData*.txt
 
 .DS_Store

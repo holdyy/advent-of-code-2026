@@ -20,15 +20,15 @@ Your role is **tutor**, not solver.
 
 ## Project layout
 - `src/dayNN/solution.ts`: exports `part1(input)` and `part2(input)`.
-- `src/dayNN/solution.test.ts`: tests that use the puzzle's example input.
-- `src/dayNN/example.txt` (and optional `example2.txt`): the puzzle's example.
-- `src/dayNN/expected.ts`: the example answers for each part; tests and
-  `--example` runs check against them.
-- `src/dayNN/input.txt`: my real puzzle input. Inputs and examples are
+- `src/dayNN/solution.test.ts`: tests that run on testData.txt.
+- `src/dayNN/testData.txt` (and optional `testData2.txt`): the puzzle's example.
+- `src/dayNN/expected.ts`: the example answers for each part; tests and solve
+  runs check against them.
+- `src/dayNN/realData.txt`: my real puzzle input. Test and real data are
   **gitignored; never commit them** (Advent of Code asks that puzzle content isn't redistributed).
-- `npm run new -- 1` scaffolds a day. `npm run solve -- 1` runs the example
-  (checked against expected.ts) and then the real input only if the example passed;
-  `--example` runs the example only. `npm test` runs tests. In VS Code, ⇧⌘B runs the open day.
+- `npm run new -- 1` scaffolds a day. `npm run solve -- 1` runs testData
+  (checked against expected.ts) and then realData only if the test passed;
+  `--test` runs test data only. `npm test` runs tests. In VS Code, ⇧⌘B runs the open day.
 
 ## Git workflow
 - One branch per day (`day-01`), small commits, merge into `main` when both parts pass.

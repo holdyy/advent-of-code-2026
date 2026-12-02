@@ -23,7 +23,7 @@ npm run new -- 1
 #    Leave this running; it re-checks every time you save.
 npm test
 
-# 5. Run it: checks the example first, then runs your real input if the example passed
+# 5. Run it: checks the test data first, then the real data if the test passed
 npm run solve -- 1
 
 # 6. Save your progress (do this after part 1 AND after part 2)
@@ -44,15 +44,15 @@ git push
 
 | File | What to put in it | When |
 |---|---|---|
-| `example.txt` | The example from the puzzle text (the small block of data) | When you read part 1 |
+| `testData.txt` | The example from the puzzle text (the small block of data) | When you read part 1 |
 | `expected.ts` | The example answer the puzzle gives, e.g. `part1: 142` | Part 1 now, `part2` when you unlock it |
-| `input.txt` | Your real puzzle input ("get your puzzle input" link) | Before running for real |
+| `realData.txt` | Your real puzzle input ("get your puzzle input" link) | Before running for real |
 | `solution.ts` | **Your code** in `part1()` and `part2()` | The fun bit |
-| `example2.txt` | *Optional:* only if part 2 gives a *different* example | Part 2, if needed |
+| `testData2.txt` | *Optional:* only if part 2 gives a *different* example | Part 2, if needed |
 
-You don't need to edit `solution.test.ts`. It reads `example.txt` and `expected.ts` by itself, and skips each part until you've filled in its expected answer.
+You don't need to edit `solution.test.ts`. It reads `testData.txt` and `expected.ts` by itself, and skips each part until you've filled in its expected answer.
 
-> `example*.txt` and `input.txt` are gitignored. AoC asks that puzzle content
+> `testData*.txt` and `realData.txt` are gitignored. AoC asks that puzzle content
 > isn't shared, so they never reach GitHub.
 
 ---
@@ -63,9 +63,9 @@ You don't need to edit `solution.test.ts`. It reads `example.txt` and `expected.
 | Command | What it does |
 |---|---|
 | `npm run new -- 1` | Creates `src/day01/` from the template |
-| `npm test` | Runs the example tests, re-running each time you save (press `q` to quit) |
-| `npm run solve -- 1` | For each part: runs the example (✓ true / ✗ false), then your real `input.txt` if the example passed |
-| `npm run solve -- 1 --example` | Example only, skips the real input |
+| `npm test` | Runs the tests on your test data, re-running each time you save (press `q` to quit) |
+| `npm run solve -- 1` | For each part: runs the test data (✓ true / ✗ false), then `realData.txt` if the test passed |
+| `npm run solve -- 1 --test` | Test data only, skips the real data |
 | `npx tsc` | Type-checks everything (no output means no errors) |
 
 ### Git
@@ -86,8 +86,8 @@ You don't need to edit `solution.test.ts`. It reads `example.txt` and `expected.
 ### VS Code (with one of the day's files open)
 | Shortcut | What it does |
 |---|---|
-| **⇧⌘B** | Runs that day: example first (✓/✗), then real input |
-| **Terminal → Run Task… → AoC: example only** | Just the example |
+| **⇧⌘B** | Runs that day: test data first (✓/✗), then real data |
+| **Terminal → Run Task… → AoC: test data only** | Just the test data |
 | **⌃`** | Opens and closes the built-in terminal |
 | **Testing sidebar** (flask icon) | ▶ buttons for each test (needs the Vitest extension) |
 
@@ -113,7 +113,7 @@ Claude is set up as a tutor (see `CLAUDE.md`): hints, not answers.
 | `zsh: command not found: it` | oh-my-zsh's update prompt ate the `g`. Wait for `➜`, or run `omz update` once |
 | `src refspec main does not match any` | Nothing is committed yet. Commit first, then push |
 | `… is empty. Paste … in.` | Exactly what it says |
-| `✗ false: expected 142` | Your code gives a different answer on the example |
-| `real: skipped (fix the example first)` | The example failed, so the real answer would almost certainly be wrong too |
+| `✗ false: expected 142` | Your code gives a different answer on the test data |
+| `real: skipped (fix the test first)` | The test failed, so the real answer would almost certainly be wrong too |
 | `(no expected answer in expected.ts yet)` | Fill in `expected.ts` for that part |
-| `⚠ example not checked` | A real answer was printed, but the example wasn't verified, so submit with care |
+| `⚠ test not checked` | A real answer was printed, but the test data wasn't verified, so submit with care |

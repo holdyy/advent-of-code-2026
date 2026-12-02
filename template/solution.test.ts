@@ -1,19 +1,26 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { expected } from "./expected";
 import { part1, part2 } from "./solution";
 
-// Paste the example from the puzzle description between the backticks.
-const EXAMPLE = `
-`;
+// Reads a file that sits next to this test (e.g. example.txt).
+const read = (name: string) =>
+  readFileSync(new URL(`./${name}`, import.meta.url), "utf8");
 
-describe("part 1", () => {
-  it("solves the example", () => {
-    expect(part1(EXAMPLE)).toBe(0); // replace 0 with the example's answer
+// Paste the puzzle's example into example.txt.
+// If part 2 uses a different example, put it in example2.txt.
+const example = read("example.txt");
+const example2 = existsSync(new URL("./example2.txt", import.meta.url))
+  ? read("example2.txt")
+  : example;
+
+// Each test is skipped until you fill in its answer in expected.ts.
+describe("example", () => {
+  it.skipIf(expected.part1 === undefined)("part 1", () => {
+    expect(part1(example)).toBe(expected.part1);
   });
-});
 
-describe.skip("part 2", () => {
-  // remove .skip once you reach part 2
-  it("solves the example", () => {
-    expect(part2(EXAMPLE)).toBe(0);
+  it.skipIf(expected.part2 === undefined)("part 2", () => {
+    expect(part2(example2)).toBe(expected.part2);
   });
 });

@@ -1,0 +1,33 @@
+{
+  // ⇧⌘B runs the default task (example, then real input).
+  // Terminal → Run Task… lists the others.
+  // ${relativeFileDirname} is the folder of the file you have open,
+  // e.g. src/day01, so the task always runs the day you're working on.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AoC: solve this day (example → real)",
+      "type": "shell",
+      "command": "npx tsx scripts/solve.ts ${relativeFileDirname}",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: example only (this day)",
+      "type": "shell",
+      "command": "npx tsx scripts/solve.ts ${relativeFileDirname} --example",
+      "group": "build",
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: watch tests",
+      "type": "shell",
+      "command": "npx vitest",
+      "isBackground": true,
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

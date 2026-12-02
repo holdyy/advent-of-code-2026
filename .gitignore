@@ -1,6 +1,8 @@
 node_modules/
 
-# Puzzle inputs are personal; AoC asks that they aren't shared publicly
+# Puzzle inputs and puzzle text (including examples): AoC asks that they
+# aren't redistributed
 **/input.txt
+**/example*.txt
 
 .DS_Store

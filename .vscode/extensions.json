@@ -1,0 +1,5 @@
+{
+  // VS Code suggests installing these when you open the project.
+  // Vitest adds a Testing sidebar and ▶ buttons next to each test.
+  "recommendations": ["vitest.explorer"]
+}

@@ -14,5 +14,11 @@ if (existsSync(dir)) {
 }
 
 cpSync("template", dir, { recursive: true });
-writeFileSync(`${dir}/input.txt`, ""); // paste your puzzle input here
-console.log(`Created ${dir}. Paste your input into ${dir}/input.txt`);
+// Empty files to paste into (both are gitignored)
+writeFileSync(`${dir}/example.txt`, "");
+writeFileSync(`${dir}/input.txt`, "");
+
+console.log(`Created ${dir}. Next:
+  1. Paste the puzzle's example into   ${dir}/example.txt
+  2. Put the example's answer into     ${dir}/expected.ts
+  3. Paste your real input into        ${dir}/input.txt`);
